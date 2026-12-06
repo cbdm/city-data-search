@@ -4,7 +4,6 @@ import json
 import utils
 import weather
 import large_cities
-import living_wages
 from datetime import datetime
 from jsonpickle import encode, decode
 import base64
@@ -184,11 +183,7 @@ class City(object):
 
     def _fetch_living_wages(self):
         """Get the living wages for the metro area or county."""
-        self.living_wages = (
-            living_wages.get_wages(self.state, self.name, self.county)
-            if self.country == "US"
-            else "N/A"
-        )
+        self.living_wages = "N/A"
 
     def _find_nearby_major_cities(self):
         (
