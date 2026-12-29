@@ -17,6 +17,9 @@ def create_output_xml(city):
     pop.text = city.population
     root.append(pop)
 
+    elevation = getattr(city, "elevation", None)
+    ET.SubElement(root, "elevation_m").text = "N/A" if elevation is None else str(elevation)
+
     wtr = ET.Element("weather")
     wtr.text = "  |  ".join([f"{x}" for x in city.weather])
     root.append(wtr)

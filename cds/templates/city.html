@@ -26,6 +26,9 @@
                 <h2>Basic Info</h2>
                 <ul>
                     <li style="font-size: large;"> Population: {{ city.population }} </li>
+                    {% if city.elevation is defined and city.elevation is not none %}
+                    <li>Elevation: {{ city.elevation }} m (via <a href="https://open-meteo.com/">Open-Meteo</a>, Copernicus DEM)</li>
+                    {% endif %}
                     <li style="font-size: large;"> Current Local Time: <span id = "clock" onload="currentTime()"></span></li>
                     <script>
                         function currentTime() {
