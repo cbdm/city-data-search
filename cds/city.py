@@ -3,6 +3,7 @@ import urllib.parse
 import json
 import utils
 import weather
+from elevation import elevation_m
 import large_cities
 from datetime import datetime
 from jsonpickle import encode, decode
@@ -25,11 +26,11 @@ class City(object):
     ):
         self.geonameid = geonameid
         self.full_name = full_name
-        if fetch:
-            self.fetch_data()
         self._max_nearby_major_cities = max_nearby_major_cities
         self.radius_nearby_major_cities = radius_nearby_major_cities
-        self._fetched = fetch
+        self._fetched = False
+        if fetch:
+            self.fetch_data()
 
     def fetch_data(self):
         # Can add a check here if it's past a threshold from timestamp then refresh the data.
@@ -38,6 +39,7 @@ class City(object):
 
         # Populate the city attributes.
         self._fetch_geonames()
+        self.elevation = elevation_m(*self.coordinates)
         self._fetch_areavibes()
         self._fetch_city_image()
         self._fetch_weather()
@@ -234,6 +236,7 @@ class City(object):
         headers.query = "get-headers"
         headers.full_name = "Full City Name"
         headers.population = "Population"
+        headers.elevation = "Elevation (m)"
         headers.weather = ["Year-round Weather (ºC)"]
         headers.overall_livability = "City Livability"
         headers.cost_of_living = "Cost of Living"
@@ -251,6 +254,7 @@ class City(object):
         headers.query = query
         headers.full_name = f'Could not find a city for query="{query}"'
         headers.population = "N/A"
+        headers.elevation = "N/A"
         headers.weather = ["N/A"]
         headers.overall_livability = "N/A"
         headers.cost_of_living = "N/A"
